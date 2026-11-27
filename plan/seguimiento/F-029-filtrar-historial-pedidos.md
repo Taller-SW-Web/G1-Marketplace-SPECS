@@ -1,14 +1,14 @@
 # Tareas y seguimiento — F-029 Filtrar el historial de pedidos
 
-Versión 0.1.0 · Planificación inicial · F-029 no está implementada por estos documentos.
+Versión 0.1.0 · Planificación inicial. Este documento traza requisitos y evidencia; no acredita por sí solo la integración o el despliegue de F-029.
 
 ## Fuente y control
 
 - [Plan F-029](../funcionalidades/F-029-filtrar-historial-pedidos.md); [iteración S5](../iteraciones/S05-semanas-15-16.md).
 - [Funcional](../../SPECS/funcional/F-029-filtrar-historial-pedidos.md), [UI](../../SPECS/ui/F-029-filtrar-historial-pedidos.md), [API](../../SPECS/contrato-api/F-029-filtrar-historial-pedidos.md), [React](../../SPECS/componentes-react/F-029-filtrar-historial-pedidos.md).
 - [Reglas del seguimiento](README.md), [pruebas/DevSecOps](../DEVSECOPS-Y-PRUEBAS.md), [gates](../DECISIONES-Y-BLOQUEOS.md).
-- Responsable asignado por el PO: **Fernando Saire**; revisor principal: **Jim Segovia** según la [matriz](../../SPECS/RESPONSABILIDADES-PUNTA-A-PUNTA.md). Estimación base fijada en la matriz; ejecución y evidencia pendientes. La semana objetivo es académica, no fecha de calendario.
-- Mock y real se reportan por separado. QA local puede avanzar con fixtures; QA real requiere INT. Evidencia inicial pendiente, no pruebas ejecutadas.
+- Responsable asignado por el PO: **Fernando Saire**; revisor principal: **Jim Segovia** según la [matriz](../../SPECS/RESPONSABILIDADES-PUNTA-A-PUNTA.md). La semana objetivo es académica, no fecha de calendario.
+- El tablero siguiente conserva el estado del plan inicial, no el estado vivo de GitHub ni la medición actual del código. Consultar el [corte de trazabilidad del 27/11/2026](#corte-de-trazabilidad-y-evidencia-27-11-2026) para separar estado remoto, avance, evidencia y límites. MOCK, CI y REAL se reportan por separado.
 
 ## Corte planificado de H4
 
@@ -90,3 +90,34 @@ Referente de BD: Fernando Saire para este bloque, con revisión de Jim Segovia; 
 | Semana 6, preparación | Creación de tareas; sin ejecución | Specs y plan elaborados; integración pendiente donde se indica | Revisión humana pendiente |
 
 Actualizar filas existentes; no crear un segundo conjunto de tareas por variante desktop/mobile ni por cada estado visual. Si hace falta dividir una tarea, conservar ID padre y crear sufijo incremental con alcance/existencia verificable.
+
+## Corte de trazabilidad y evidencia — 27/11/2026
+
+Este corte complementa el tablero de planificación y conserva como histórico el registro local del 03–04/11. Los estados GitHub se consultaron en esa fuente; las ramas/worktrees `codex/...` citados son locales y no se presentan como ramas publicadas.
+
+| Tarea / referencia | Estado GitHub al corte | Avance y evidencia comprobada | Límite actual |
+|---|---|---|---|
+| TASK-F029-FE-001 / FE #73 | Cerrado | Estado del issue verificado en GitHub. | No equivale al cierre de QA funcional FE #74 ni a la integración BE #146. |
+| TASK-F029-BE-001 / BE #145 | Cerrado; 1 comentario de cierre | [Comentario del revisor](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/145#issuecomment-7206146168): aprobación del alcance BE F-029; `parseOrdersQuery` valida catálogo de estado, fechas ISO reales, rango no invertido y máximo de un año, paginación y parámetros no admitidos. Refiere 17 negativos en `orders-query.dto.spec.ts` y mapeo a G5 en `g5-orders.provider.spec.ts`, con dobles. | El propio comentario deja la ejecución REAL con filtros para #146. Es evidencia específica de #145, no prueba de integración. |
+| TASK-F029-QA-002 / BE #147 | Cerrado; 1 comentario de cierre | [Comentario del revisor](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/147#issuecomment-7206147157): aprobación QA; `customerId` devuelve 400 `PARAMETRO_INVALIDO`, rangos invertidos/mayores a un año/fechas imposibles no llaman a Ventas; refiere Security Gates y DAST ZAP Baseline en `develop` `b45c608`, MOCK/CI en entorno propio. | Afirmación limitada a lo registrado en el comentario y a ese SHA corto. No usar como evidencia de #74 ni de F-029 REAL. |
+| TASK-F029-INT-001 / BE #146 | Abierto; bloqueado por I-03 | El issue requiere homologación REAL; sigue pendiente el cierre documentado del gate I-03 y de la prueba autorizada con Ventas. | No hay validación REAL de filtros ni A/B desplegada en este corte. |
+| TASK-F029-QA-001 / FE #74 | Abierto; asignado a `saire22`, sin comentarios | Issue solicita casos para rango invertido/no llamar al provider, rango de más de un año/no llamar al provider, cero resultados limpiables y preservar el día local al serializar. Búsqueda de evidencia local específica de #74: no se localizó un reporte QA con SHA, comandos y resultados verificables. | No atribuirle resultados del corte F-029 03–04/11, #98 u otros issues como cierre de #74. |
+| TASK-F029-DOC-001 / BE #148 | Abierto; asignado a `saire22`, 0 comentarios y sin PR específico localizado | Este corte distingue plan, cierre GitHub y evidencia reproducible/disponible. | Documentación parcial; requiere revisión independiente y no cierra #146 ni #74. |
+| PR Backend #364 / relacionada con #145/#146 | Merged el 26/11/2026 | [PR #364](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/pull/364), HEAD `5118873ce24195eec35d1b76ef81a0fabec06340`, merge commit `9eabf0bb665fc4afb01387f8c4ae52a553de895a`. Su descripción informa typecheck, 681 pruebas de cobertura y 16 casos HTTP de pedidos aprobados localmente; el cambio incluye filtros de estado/fechas y su traducción a G5. | La propia PR deja validación A/B en despliegue pendiente. Sus resultados locales no prueban filtros contra el G5 desplegado ni liberan I-03. |
+
+### Registro local 03–04/11: alcance y vigencia
+
+El bloque histórico de esta página informa pruebas FE/BE de las ramas de Fernando, filtros y preparación de timeouts con dobles. Mantiene explícito que no tiene SHA de commit, que no hubo request REAL ni despliegue, y que los providers estaban desactivados. Se conserva como evidencia temporal LOCAL/MOCK de aquel corte; no se actualiza retroactivamente con la PR #364 ni se usa para cerrar #74 o #146. El PR describe validación local separada, pero deja el A/B desplegado pendiente.
+
+### Contrato externo y rango de fechas
+
+- El contrato H-03 actual de `GET /api/v1/pedidos/me` permite filtro externo `estado` y `page` (desde 1); deriva la identidad del JWT. `from/to` no aparecen como filtros publicados en ese endpoint.
+- La spec de F-029 y la UI establecen que el rango de fechas permanece como diseño y no se activa hasta que Ventas publique soporte equivalente para `/pedidos/me`. No filtrar una sola página como sustituto ni afirmar disponibilidad por la traducción local de la PR #364.
+- El filtro de estado y la paginación se pueden mapear al contrato vigente; el rango `from/to` queda deshabilitado en integración hasta extensión/acuerdo del proveedor. BE #146 permanece abierto/bloqueado por I-03.
+
+### Especificaciones y QA pendiente
+
+- F-029 funcional registra estado y paginación homologados en H-03, con rango de fechas pendiente de contrato externo. La spec React F-029 `0.1.0` está **En revisión**.
+- La vista V-015 `0.1.0` está **En revisión** y su enlace de Figma figura **Pendiente**. El diseño de rango no autoriza activarlo como funcional.
+- El cierre de BE #145 y #147 incluye comentarios concretos y limitados a esas tareas. FE #74 sigue abierto sin reporte QA local específico encontrado; no se trasladan resultados #98 u otros issues.
+- **Pendiente #148:** completar revisión independiente y actualizar esta trazabilidad con evidencia QA específica de FE #74 si aparece y con el resultado de la integración autorizada de #146; esa validación corresponde a #146. Mantener fecha `from/to` inactiva hasta que exista contrato externo publicado. No declarar F-029/#148 terminada mientras #146, #74 o la revisión estén pendientes.
