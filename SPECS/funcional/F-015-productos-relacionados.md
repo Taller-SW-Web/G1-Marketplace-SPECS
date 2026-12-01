@@ -20,7 +20,7 @@ Presenta candidatos Cross-sell y Upsell relevantes debajo de la ficha para facil
 - **RN-F015-04:** El precio y disponibilidad son informativos; abrir la ficha aplica F-011 a F-014 y no conserva promesas anteriores.
 - **RN-F015-05:** Lista vacía es resultado válido y se oculta la sección, sin error.
 
-Flujo: al cargar la ficha, BFF consulta candidatos por producto/categoría, filtra/enriquece y muestra hasta 8 tarjetas en orden. Fallo recuperable: se oculta la región y registra incidente; no bloquea la ficha.
+Flujo: al cargar la ficha, BFF consulta los candidatos G6 por `productId`, filtra/enriquece y muestra hasta 8 tarjetas en orden de prioridad de regla y presentación. Una respuesta vacía oculta la región sin error. Un fallo técnico responde un error correlacionado; la ficha sigue disponible y el frontend omite la región.
 
 - [ ] **CA-F015-01:** Un producto repetido por dos reglas se visualiza una vez en posición de mayor prioridad.
 - [ ] **CA-F015-02:** Una tarjeta lleva a su slug propio y no añade ni reemplaza el producto actual.
