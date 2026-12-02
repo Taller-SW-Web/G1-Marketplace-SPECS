@@ -1,14 +1,14 @@
 # Tareas y seguimiento — F-032 Consultar seguimiento de despacho
 
-Versión 0.1.0 · Planificación inicial · F-032 no está implementada por estos documentos.
+Versión 0.1.0 · Planificación inicial. Este documento traza requisitos y evidencia; no acredita por sí solo que F-032 esté integrada o desplegada.
 
 ## Fuente y control
 
 - [Plan F-032](../funcionalidades/F-032-seguimiento-despacho.md); [iteración S4](../iteraciones/S04-semana-14.md).
 - [Funcional](../../SPECS/funcional/F-032-seguimiento-despacho.md), [UI](../../SPECS/ui/F-032-seguimiento-despacho.md), [API](../../SPECS/contrato-api/F-032-seguimiento-despacho.md), [React](../../SPECS/componentes-react/F-032-seguimiento-despacho.md).
 - [Reglas del seguimiento](README.md), [pruebas/DevSecOps](../DEVSECOPS-Y-PRUEBAS.md), [gates](../DECISIONES-Y-BLOQUEOS.md).
-- Responsable asignado por el PO: **Fernando Saire**; revisor principal: **Jim Segovia** según la [matriz](../../SPECS/RESPONSABILIDADES-PUNTA-A-PUNTA.md). Estimación base fijada en la matriz; ejecución y evidencia pendientes. La semana objetivo es académica, no fecha de calendario.
-- Mock y real se reportan por separado. QA local puede avanzar con fixtures; QA real requiere INT. Evidencia inicial pendiente, no pruebas ejecutadas.
+- Responsable asignado por el PO: **Fernando Saire**; revisor principal: **Jim Segovia** según la [matriz](../../SPECS/RESPONSABILIDADES-PUNTA-A-PUNTA.md). La semana objetivo es académica, no fecha de calendario.
+- El tablero siguiente conserva el estado del plan inicial, no el estado vivo de GitHub ni la medición actual del código. Consultar el [corte de trazabilidad del 02/12/2026](#corte-de-trazabilidad-y-evidencia-2026-12-02) para separar estado remoto, avance y límites. Mock, DB, CI y REAL se reportan por separado.
 
 ## Corte planificado de H4
 
@@ -85,8 +85,43 @@ Referente de BD: Fernando Saire para este bloque, con revisión de Jim Segovia; 
 
 ## Registro de revisión
 
+### Avance local de H4 — 03/11/2026
+
+En las ramas locales de Fernando se añadió la ruta de consulta `GET /api/v1/orders/{orderId}/tracking`, con respuesta mock-only: `200` con hitos públicos para el fixture `PED-MOCK-004`, `202 TRACKING_NOT_READY` para un pedido propio todavía sin despacho, `404 ORDER_NOT_AVAILABLE` neutral y `503 TRACKING_UNAVAILABLE` cuando el proveedor mock no está habilitado. Frontend añade BFF same-origin, vista `/mis-pedidos/{orderId}/seguimiento` y `ShipmentTimeline`, que recibe estado, hitos y fecha estimada públicos. No presenta mapa, coordenadas ni repartidor.
+
+El fixture sólo acredita comportamiento MOCK/LOCAL. Pruebas Backend dirigidas (46/46 entre cinco suites) y Frontend (presentación y BFF preservan 202/`no-store`) pasan; el corte de presentación historial/detalle/recompra/seguimiento fue 23/23 y la suite Frontend de componentes revalidada aprobó 37 archivos/294 pruebas. No se invoca G2; siguen pendientes I-06/I-03, servicio `seguimientos:leer`, prueba autorizada, E2E dedicado y despliegue. Falta revisión de Jim; no cerrar #158 ni H5.
+
 | Fecha/semana | Cambios de estado | Evidencia / bloqueo / decisión | Revisó |
 |---|---|---|---|
 | Semana 6, preparación | Creación de tareas; sin ejecución | Specs y plan elaborados; integración pendiente donde se indica | Revisión humana pendiente |
 
 Actualizar filas existentes; no crear un segundo conjunto de tareas por variante desktop/mobile ni por cada estado visual. Si hace falta dividir una tarea, conservar ID padre y crear sufijo incremental con alcance/existencia verificable.
+
+## Corte de trazabilidad y evidencia 2026-12-02
+
+Este corte complementa el tablero de planificación. Los estados de issues y PR se consultaron en GitHub el 02/12/2026; la evidencia de pruebas que se atribuye a PRs se conserva como fue reportada en esas PR. Las pruebas locales, los worktrees y las ramas sin PR no son evidencia publicada ni prueban integración o despliegue. Los IDs y criterios de aceptación se conservan; este documento no cambia los contratos externos.
+
+| Tarea / referencia | Estado GitHub al corte | Avance comprobado y evidencia | Límite actual |
+|---|---|---|---|
+| TASK-F032-FE-001 / [FE #79](https://github.com/Taller-SW-Web/G1-Marketplace-Frontend/issues/79) | Cerrado | Estado consultado en GitHub. | El cierre de #79 no cierra QA #80 ni integración #158. |
+| TASK-F032-BE-001 / [BE #157](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/157) | Cerrado | Estado consultado en GitHub. | El cierre no demuestra consumo real de Despacho ni cierra #158. |
+| TASK-F032-INT-001 / [BE #158](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/158) | Abierto; su descripción lo mantiene bloqueado por I-03 e I-06 | El issue requiere contrato y pruebas autorizadas de consulta con identidad, scope seguimientos:leer, resultados positivos/negativos y timeout. | No hay evidencia consultada de integración real, autorización de pedido contra Despacho ni despliegue. |
+| TASK-F030-INT-001 / [BE #150](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/150), dependencia | Abierto; su descripción lo mantiene bloqueado por I-03 | El issue exige contrato y pruebas reales de pedido propio y ajeno. | Sigue siendo una dependencia abierta; la evidencia local de F-032 no lo resuelve. |
+| TASK-F032-QA-001 / [FE #80](https://github.com/Taller-SW-Web/G1-Marketplace-Frontend/issues/80) | Abierto; asignado a saire22; PR #209 abierta y Diego la aprobó, aún no fusionada | [Frontend #209](https://github.com/Taller-SW-Web/G1-Marketplace-Frontend/pull/209) aporta estados de carga/202/503/401/pedido no disponible, privacidad del timeline, recuperación BFF y evidencia local/MOCK. Su descripción reporta componentes 13/13, BFF 8/8, Playwright móvil 2/2, typecheck y ESLint dirigido aprobados. | La evidencia no prueba Ventas, Despacho, titularidad real ni despliegue. #158/I-03/I-06, ownership real y despliegue continúan pendientes; aprobar #209 no cierra #80 ni acredita integración REAL. |
+| TASK-F032-QA-002 / [BE #159](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/159) | Abierto; asignado a saire22; [PR #466](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/pull/466) fusionada a `develop` el 02/12/2026 | #466 integra la ficha de QA y el reporte ZAP sanitizado. La PR reporta 28/28 unitarias, 2/2 E2E, typecheck; Semgrep 0/235, Gitleaks sin secretos en `src`/`test`, SCA moderado y ZAP 59 PASS/0 FAIL/2 Low. La solicitud anónima `GET /api/v1/orders/DAST-159-SYNTHETIC-ORDER-0001/tracking` devolvió 401 sin filtrar el ID. | La evidencia es local/MOCK: no prueba autorización entre dos usuarios autenticados, webhook, Ventas/Despacho/Frontend ni despliegue REAL. #158 sigue bloqueado por I-03/I-06; falta revisar SCA y caso autorizado propio/ajeno. #159 no se declara terminado por el merge de evidencia. |
+| [BE #319](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/319), relacionado con la proyección de seguimiento | Abierto; asignado a saire22; [PR #464](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/pull/464) fusionada a `develop` el 02/12/2026 | #464 integra pruebas de proyección/enqueue PostgreSQL. La PR reporta 22/22 pruebas y typecheck aprobados. | Usa evento/proveedor sintéticos y transporte de correo stub; no valida mapeo real del ID de evento, webhook G5, migración en entorno acordado ni entrega con Brevo. El issue #319 permanece abierto. |
+| TASK-F032-DOC-001 / [BE #160](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/160) | Abierto; asignado a saire22 | Esta actualización consolida el alcance, estados remotos y límites. [PR de documentación #27](https://github.com/Taller-SW-Web/G1-Marketplace-SPECS/pull/27) sigue abierta; Diego pidió corregir el enlace interno y reflejar la evidencia actual de #209, #464 y #466. | La documentación de F-032 sigue parcial hasta completar #158, #80 y #159 y obtener revisión independiente. Esta PR mejora trazabilidad; no declara F-032 terminada. |
+
+### Dependencias y contratos vigentes
+
+- **I-03 / H-03:** el registro de gates describe /pedidos/me con identidad JWT, pedido propio y rechazo 403 para pedido ajeno. Para F-032 aún hace falta acreditar el consumo integrado y la proyección mínima; fixtures y el cierre de #157 no prueban la frontera intermodular.
+- **I-06 / H-06:** la consulta requiere cliente técnico por ambiente y scope seguimientos:leer acordados con Despacho. El issue #158 sigue abierto y enumera I-03/I-06 como bloqueos. No se asignan URLs, tokens ni claims que no estén documentados.
+- **Proyección y correo:** PR #365 y PR #464 están integradas. #464 usa proveedor/evento sintético y correo stub; ninguna acredita autorización de I-03/I-06, despliegue ni recepción real del correo. #319 permanece abierto.
+- **#80 y #159:** Frontend #209 está abierta y aprobada por Diego, con evidencia local/MOCK; Backend #466 está fusionada y aporta evidencia local/MOCK. El DAST anónimo de tracking devolvió 401, pero aún falta probar pedido propio/ajeno con dos sesiones sintéticas, cubrir el webhook si aplica, revisar independientemente y triagear el SCA moderado; el merge de #466 no cierra el issue.
+
+### Especificaciones, operación y límites
+
+- F-032 funcional figura como **Aprobada para planificación**; esto no aprueba el contrato externo. La spec React F-032 continúa **En revisión**. V-017 continúa **En revisión** y su enlace Figma **Pendiente**; aquí no se inventan una URL ni decisiones.
+- La evidencia de Frontend #209 para #80 es **LOCAL/MOCK**; la evidencia BE de #159 en #466 usa dobles. La ejecución de #464 es **LOCAL/DB** con proveedor sintético y correo stub. No se ha verificado una llamada real a Despacho ni entrega real de correo.
+- Continúan sin verificar: cliente/scope integrado y autorizado, respuestas reales para titular y pedido ajeno, transiciones acordadas, single-flight concurrente, E2E móvil y despliegue.
+- #160 sigue abierto. Este registro documenta el avance disponible y sus límites; no cambia issues, PRs, contratos ni el estado de la función.
