@@ -62,7 +62,7 @@ Los nombres de DTO y drafts son contratos TypeScript de implementación, no nuev
 | Adaptador tipado | Validar DTO y mapear error público; sin aceptar shape externo no homologado | Contrato API enlazado |
 | Validación local | Ayuda inmediata, nunca reemplaza validación ni autorización del servidor | Reglas siguientes |
 
-SKU revalidado por BFF, no convertir productId a SKU. API no tiene Idempotency-Key publicado: unicidad línea no garantiza ausencia de incremento duplicado; resolver V-016-OPEN-03.
+SKU revalidado por BFF, no convertir productId a SKU. Cada intento genera un `Idempotency-Key` UUID v4 y conserva la misma clave en `sessionStorage` por `orderId` mientras el resultado sea incierto, incluso al navegar entre lista y detalle. Al recibir una respuesta confirmada, elimina la clave; una acción posterior genera otra. No guardar token ni datos del pedido en ese almacenamiento. La definición propuesta del header y del replay está en el [contrato API F-031](../contrato-api/F-031-reordenar-compra.md); sigue pendiente de aprobación y prueba conjunta.
 
 ### Operaciones documentadas
 
@@ -93,6 +93,7 @@ READY → REORDERING → COMPLETE | PARTIAL | NONE_ADDED | CONFLICT | ERROR; sol
 | `RC-F-031-02` | resultado parcial conserva elegibles. |
 | `RC-F-031-03` | sin añadidos no éxito falso. |
 | `RC-F-031-04` | doble click no repetir y timeout no auto retry. |
+| `RC-F-031-05` | Timeout o pérdida de respuesta seguida de navegación entre lista y detalle conserva la misma clave; tras resultado confirmado, la siguiente acción usa una clave nueva. |
 | Estados UI | Render y transición de cada estado de la sección 7 y de la spec visual relacionada. |
 | Transporte | Fixture de éxito, vacío/no aplicable, validación, autorización, conflicto, timeout y fallo externo que realmente correspondan al contrato. |
 | Accesibilidad | Teclado/foco, nombre de controles, anuncios y contraste; pruebas automáticas más revisión manual. |
