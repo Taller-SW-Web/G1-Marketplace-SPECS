@@ -123,3 +123,15 @@ La PR #364 sí presenta una validación local general de su código (typecheck, 
 ### Pendiente para #144
 
 Queda revisión independiente de esta actualización; evidencia de QA ligada a #72 y #143; resolución/prueba autorizada de I-03 para #142; y evidencia A/B del entorno acordado. #144 sigue abierto y no se declara completa mientras sus dependencias y la revisión independiente estén pendientes.
+## Actualización de trazabilidad — 2 de diciembre de 2026
+
+Este corte actualiza el estado del documento del 27/11. El estado del issue y las PR fusionadas se registran por separado; una PR fusionada no cierra automáticamente una issue.
+
+| Tarea | Estado en GitHub | Avance comprobado al corte | Pendiente / límite |
+|---|---|---|---|
+| Backend #142 — integración | Abierta | Backend #364 está fusionada en `develop`; su PR reporta typecheck, pruebas locales y casos HTTP de pedidos. | Sigue pendiente el A/B desplegado y la validación real bajo I-03. La PR #364 no cierra #142. |
+| Backend #143 — QA seguridad | Abierta | Backend #467 está fusionada y añade evidencia de QA sintética A/B y trazabilidad. | La descripción de #467 dice que el intento local de Jest no ejecutó suites por un binding nativo y que CI debía validar el commit actualizado; no afirma que se repitieran los scans sobre ese HEAD. No cerrar #143 por el merge. |
+| Backend #144 — documentación | Abierta | Backend #467 está fusionada y registra trazabilidad para #144. | Requiere revisión/cierre de la issue; el merge no la cerró. |
+| Frontend #72 — QA funcional | Abierta | Frontend #210 está fusionada; reporta 16/16 pruebas de componente y 2/2 E2E focales con fixtures. | Evidencia MOCK/local; no prueba Ventas/G5 ni despliegue. El merge no cerró #72. |
+
+Las especificaciones React F-028 y V-015 siguen en revisión en el `main` consultado; el enlace Figma de V-015 continúa pendiente. La integración G5 y las pruebas MOCK se mantienen como evidencias distintas.

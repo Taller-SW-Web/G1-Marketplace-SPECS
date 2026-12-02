@@ -121,3 +121,16 @@ El bloque histórico de esta página informa pruebas FE/BE de las ramas de Ferna
 - La vista V-015 `0.1.0` está **En revisión** y su enlace de Figma figura **Pendiente**. El diseño de rango no autoriza activarlo como funcional.
 - El cierre de BE #145 y #147 incluye comentarios concretos y limitados a esas tareas. FE #74 sigue abierto sin reporte QA local específico encontrado; no se trasladan resultados #98 u otros issues.
 - **Pendiente #148:** completar revisión independiente y actualizar esta trazabilidad con evidencia QA específica de FE #74 si aparece y con el resultado de la integración autorizada de #146; esa validación corresponde a #146. Mantener fecha `from/to` inactiva hasta que exista contrato externo publicado. No declarar F-029/#148 terminada mientras #146, #74 o la revisión estén pendientes.
+## Actualización de trazabilidad — 2 de diciembre de 2026
+
+Este corte actualiza el estado del documento del 27/11. Los issues conservan su propio estado aunque haya PRs fusionadas.
+
+| Tarea | Estado en GitHub | Avance comprobado al corte | Pendiente / límite |
+|---|---|---|---|
+| Backend #145 — implementación | Cerrada | La issue está cerrada. Backend #364 está fusionada y su alcance incluye filtros de estado/fechas y traducción a G5. | La PR #364 deja pendiente validación A/B desplegada. |
+| Backend #147 — QA seguridad | Cerrada | La issue está cerrada. El comentario de cierre registra sus verificaciones para ese corte. | No usar ese cierre como evidencia de integración real de filtros. |
+| Backend #146 — integración | Abierta | Backend #364 está fusionada y contiene código de filtros para el proveedor. | La PR #469 registra que el contrato publicado de Ventas no permite afirmar soporte real de `from/to`; I-03 y la validación autorizada siguen pendientes. |
+| Backend #148 — documentación | Abierta | Backend #469 está fusionada y agrega trazabilidad F-029 y límites del contrato de fechas. | No cierra #148; sigue pendiente revisión/cierre independiente. |
+| Frontend #74 — QA funcional | Abierta | Frontend #210 está fusionada; reporta 16/16 pruebas de componente y 2/2 E2E con fixtures para F-028/F-029. | MOCK/local; no valida filtros reales en G5 ni despliegue. El merge no cierra #74. |
+
+La especificación React F-029 y la vista V-015 siguen en revisión en el `main` consultado; el enlace Figma de V-015 continúa pendiente. Mantener inactivo el filtro de fechas externas hasta que Ventas publique soporte y se valide la integración.

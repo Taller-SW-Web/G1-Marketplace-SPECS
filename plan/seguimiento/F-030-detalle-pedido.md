@@ -132,3 +132,17 @@ Referente de BD: Fernando Saire para este bloque, con revisión de Jim Segovia; 
 | Semana 6, preparación | Creación de tareas; sin ejecución | Specs y plan elaborados; integración pendiente donde se indica | Revisión humana pendiente |
 
 Actualizar filas existentes; no crear un segundo conjunto de tareas por variante desktop/mobile ni por cada estado visual. Si hace falta dividir una tarea, conservar ID padre y crear sufijo incremental con alcance/existencia verificable.
+## Actualización de trazabilidad — 2 de diciembre de 2026
+
+Este corte actualiza el estado del documento del 27/11. Distingue la implementación integrada, las evidencias locales y la integración real pendiente.
+
+| Tarea | Estado en GitHub | Avance comprobado al corte | Pendiente / límite |
+|---|---|---|---|
+| Backend #149 — implementación | Abierta | `develop` contiene `GET /api/v1/orders/{orderId}` y autorización del pedido mediante el proveedor. Backend #364 está fusionada y conecta historial/detalle con Ventas. | La issue #149 sigue abierta; comprobar su DoD y evidencia específica antes de cerrarla. |
+| Backend #150 — integración | Abierta | Backend #364 está fusionada con configuración y llamadas al proveedor G5. | Su descripción deja pendiente la validación A/B desplegada; I-03 sigue bloqueando el cierre real. |
+| Backend #151 — QA seguridad | Abierta | Backend #465 está fusionada; registra respuesta neutral para pedido ajeno/inexistente y evidencia local/DAST. | La descripción de #465 deja SAST por confirmar; el merge no cierra #151 ni acredita prueba en despliegue. |
+| Backend #152 — documentación | Abierta | Este corte actualiza la trazabilidad SPECS de F-030. | Requiere revisión independiente; no cierra implementación, QA o integración. |
+| Frontend #75 — implementación | Abierta | Frontend #173 está fusionada y conecta historial, detalle y seguimiento con sesión; su PR reporta 26 pruebas locales focales y errores 403/404 neutrales. | La propia PR deja pendiente la validación A/B y el mismo pedido `DESPACHADO` con Backend. El merge no cierra #75. |
+| Frontend #76 — QA funcional | Abierta | No se localizó una PR específica para #76 en las PR recientes de Fernando. | Falta evidencia QA específica y revisada para los criterios del issue; no atribuirle pruebas de #173. |
+
+En `main`, la spec React F-030 y la vista V-016 siguen en revisión; el enlace Figma de V-016 continúa pendiente. La validación con fixtures/local no demuestra acceso autorizado en el G5 desplegado ni cierra I-03.
