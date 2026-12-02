@@ -98,3 +98,24 @@ Referente de BD: Fernando Saire para este bloque, con revisión de Jim Segovia; 
 | Semana 6, preparación | Creación de tareas; sin ejecución | Specs y plan elaborados; integración pendiente donde se indica | Revisión humana pendiente |
 
 Actualizar filas existentes; no crear un segundo conjunto de tareas por variante desktop/mobile ni por cada estado visual. Si hace falta dividir una tarea, conservar ID padre y crear sufijo incremental con alcance/existencia verificable.
+
+## Corte de trazabilidad y evidencia — 01/12/2026
+
+Este corte añade el estado comprobado en GitHub y las evidencias publicadas disponibles. El tablero de planificación de arriba conserva los estados de origen. Una PR abierta o fusionada no cierra por sí sola las issues relacionadas.
+
+| Tarea / issue | Estado de GitHub al corte | Avance y evidencia | Qué sigue sin verificarse |
+|---|---|---|---|
+| TASK-F035-FE-001 / [Frontend #85](https://github.com/Taller-SW-Web/G1-Marketplace-Frontend/issues/85) | Abierta; asignada a `saire22`. [PR #207](https://github.com/Taller-SW-Web/G1-Marketplace-Frontend/pull/207) abierta. | La PR implementa un renderer server-only C-002 y reporta typecheck, lint focal y 10 pruebas server. | La PR no consume el webhook ni encola/envía correo. Faltan aprobación de spec visual, integración y validación en el despliegue.
+| TASK-F035-BE-001 / [Backend #170](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/170) | Cerrada. | Estado de GitHub verificado al corte. | El cierre no implica cierre de #171/#172 ni entrega de correo real.
+| TASK-F035-DB-001 / [Backend #171](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/171) | Abierta; asignada a `saire22`. [PR #463](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/pull/463) fusionada. | La PR registra PostgreSQL 16 temporal, 12 migraciones y 4/4 pruebas de `NotificationDelivery`, incluyendo persistencia, ownership, unicidad, rollback y concurrencia. | La issue sigue abierta. La prueba de BD no acredita entrega de correo ni integración G-MAIL/Brevo; corresponde a la frontera de #172.
+| TASK-F035-INT-001 / [Backend #172](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/172) | Abierta; su descripción conserva estado de origen **Bloqueado** por I-05/G-MAIL. | El repositorio registra componentes y pruebas locales para recepción, cola y renderer. Se separan de la aceptación aislada del proveedor y de pruebas con fixtures. | No se verificó aquí una traza REAL de un evento emitido por G5 y procesado de extremo a extremo por G1, ni una prueba actual de envío desde el flujo desplegado. No se infieren URL, credenciales o claims.
+| TASK-F035-QA-001 / [Frontend #86](https://github.com/Taller-SW-Web/G1-Marketplace-Frontend/issues/86) | Abierta; asignada a `saire22`. [PR #208](https://github.com/Taller-SW-Web/G1-Marketplace-Frontend/pull/208) abierta y apilada sobre #207. | La PR reporta 13 pruebas server y 6 de componentes para el renderer, detalle y forwarding de sesión con datos locales/simulados. | No acredita ownership real, llamada de proveedor, envío de correo, navegador conectado ni despliegue. Tras fusionar #207, retargetear #208 a `develop` y repetir CI.
+| TASK-F035-QA-002 / [Backend #173](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/173) | Cerrada. | Estado de GitHub verificado al corte. | No interpretar el cierre como aprobación de C-002 ni como evidencia de envío real.
+| TASK-F035-DOC-001 / [Backend #174](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/174) | Abierta; asignada a `saire22`. | Esta actualización enlaza los estados y evidencias publicadas y separa QA local, persistencia e integración. | La documentación necesita revisión independiente; no cierra #174, I-05, #172 ni la función completa.
+
+### Dependencias y límites
+
+- La secuencia FE #85 → QA #86 conserva la dependencia de revisión indicada en la PR #208. No cambiar esa PR apilada mientras #207 siga abierta.
+- Backend #171 tiene su PR de persistencia fusionada, pero el issue sigue abierto y no representa un envío a G-MAIL. La integración de #172 continúa bloqueada en la frontera I-05/G-MAIL.
+- La spec React F-035/C-002 continúa en revisión y el enlace Figma está pendiente según las fuentes consultadas. Este registro no los aprueba ni propone un contrato de evento nuevo.
+- La evidencia local o con fixtures no se presenta como integración o despliegue REAL. No se incluyeron secretos ni datos personales.
