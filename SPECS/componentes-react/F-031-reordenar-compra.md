@@ -62,7 +62,7 @@ Los nombres de DTO y drafts son contratos TypeScript de implementación, no nuev
 | Adaptador tipado | Validar DTO y mapear error público; sin aceptar shape externo no homologado | Contrato API enlazado |
 | Validación local | Ayuda inmediata, nunca reemplaza validación ni autorización del servidor | Reglas siguientes |
 
-SKU revalidado por BFF, no convertir productId a SKU. Cada intento genera un `Idempotency-Key` UUID v4 y conserva la misma clave en `sessionStorage` por `orderId` mientras el resultado sea incierto, incluso al navegar entre lista y detalle. Al recibir una respuesta confirmada, elimina la clave; una acción posterior genera otra. No guardar token ni datos del pedido en ese almacenamiento. La definición propuesta del header y del replay está en el [contrato API F-031](../contrato-api/F-031-reordenar-compra.md); sigue pendiente de aprobación y prueba conjunta.
+SKU revalidado por BFF, no convertir productId a SKU. El cliente conserva una clave pendiente por pedido y por sesión de pestaña en `sessionStorage`; Historial y Detalle en esa pestaña reutilizan la misma clave al reintentar, incluso después de navegar o recargar. El cliente no reintenta automáticamente. Después de un `200` confirmado elimina la clave y una acción posterior genera otro UUID v4. El servidor deduplica por titular autenticado + `orderId` + clave; la clave del cliente no sustituye la autorización. No guardar token ni datos del pedido en ese almacenamiento. El formato, el alcance y los errores están definidos en el [contrato API F-031](../contrato-api/F-031-reordenar-compra.md), cuya aprobación e integración en SPECS `main` siguen pendientes.
 
 ### Operaciones documentadas
 
