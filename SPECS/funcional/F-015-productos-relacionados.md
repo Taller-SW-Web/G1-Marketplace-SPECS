@@ -20,7 +20,9 @@ Presenta candidatos Cross-sell y Upsell relevantes debajo de la ficha para facil
 - **RN-F015-04:** El precio y disponibilidad son informativos; abrir la ficha aplica F-011 a F-014 y no conserva promesas anteriores.
 - **RN-F015-05:** Lista vacía es resultado válido y se oculta la sección, sin error.
 
-Flujo: al cargar la ficha, BFF consulta los candidatos G6 por `productId`, filtra/enriquece y muestra hasta 8 tarjetas en orden de prioridad de regla y presentación. Una respuesta vacía oculta la región sin error. Un fallo técnico responde un error correlacionado; la ficha sigue disponible y el frontend omite la región.
+Flujo: al cargar la ficha, BFF resuelve el producto origen por slug con `catalogo:leer`, consulta los candidatos G6 con `catalogo:leer` y `recomendaciones:leer`, y enriquece hasta 8 productos en paralelo conservando el orden de prioridad de regla y presentación. `200` con lista vacía sólo significa que G6 respondió correctamente sin candidatos. Un fallo técnico, de autorización, de contrato o de timeout responde `5xx` correlacionado; nunca se convierte en vacío. La ficha sigue disponible y el frontend omite la región.
+
+El presupuesto REAL máximo del recorrido es 15.5 s upstream más hasta 2.5 s de margen del proxy Frontend (18 s total). La consulta de recomendaciones tiene un límite de 8 s y las lecturas de producto/token comparten el presupuesto de 2.5 s por fase.
 
 - [ ] **CA-F015-01:** Un producto repetido por dos reglas se visualiza una vez en posición de mayor prioridad.
 - [ ] **CA-F015-02:** Una tarjeta lleva a su slug propio y no añade ni reemplaza el producto actual.
