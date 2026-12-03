@@ -1,0 +1,32 @@
+name: Main review policy
+
+on:
+  schedule:
+    - cron: '3,8,13,18,23,28,33,38,43,48,53,58 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketplace-main-review-policy
+  cancel-in-progress: false
+
+jobs:
+  report-main-reviews:
+    if: github.event.repository.full_name == 'Taller-SW-Web/G1-Marketplace-SPECS' && github.ref == 'refs/heads/main' && vars.REVIEW_APP_ID != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    environment: main-review-policy
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: node --test scripts/main-review-policy.test.mjs
+      - run: node scripts/run-main-review-policy.mjs
+        env:
+          REVIEW_APP_ID: ${{ vars.REVIEW_APP_ID }}
+          REVIEW_APP_PRIVATE_KEY: ${{ secrets.REVIEW_APP_PRIVATE_KEY }}
