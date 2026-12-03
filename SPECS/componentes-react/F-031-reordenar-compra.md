@@ -62,7 +62,7 @@ Los nombres de DTO y drafts son contratos TypeScript de implementación, no nuev
 | Adaptador tipado | Validar DTO y mapear error público; sin aceptar shape externo no homologado | Contrato API enlazado |
 | Validación local | Ayuda inmediata, nunca reemplaza validación ni autorización del servidor | Reglas siguientes |
 
-SKU revalidado por BFF, no convertir productId a SKU. API no tiene Idempotency-Key publicado: unicidad línea no garantiza ausencia de incremento duplicado; resolver V-016-OPEN-03.
+SKU revalidado por BFF, no convertir productId a SKU. El cliente conserva una clave pendiente por pedido y por sesión de pestaña en `sessionStorage`; Historial y Detalle en esa pestaña reutilizan la misma clave al reintentar, incluso después de navegar o recargar. El cliente no reintenta automáticamente. Después de un `200` confirmado elimina la clave y una acción posterior genera otro UUID v4. El servidor deduplica por titular autenticado + `orderId` + clave; la clave del cliente no sustituye la autorización. No guardar token ni datos del pedido en ese almacenamiento. El formato, el alcance y los errores están definidos en el [contrato API F-031](../contrato-api/F-031-reordenar-compra.md), cuya aprobación e integración en SPECS `main` siguen pendientes.
 
 ### Operaciones documentadas
 
@@ -93,6 +93,7 @@ READY → REORDERING → COMPLETE | PARTIAL | NONE_ADDED | CONFLICT | ERROR; sol
 | `RC-F-031-02` | resultado parcial conserva elegibles. |
 | `RC-F-031-03` | sin añadidos no éxito falso. |
 | `RC-F-031-04` | doble click no repetir y timeout no auto retry. |
+| `RC-F-031-05` | Timeout o pérdida de respuesta seguida de navegación entre lista y detalle conserva la misma clave; tras resultado confirmado, la siguiente acción usa una clave nueva. |
 | Estados UI | Render y transición de cada estado de la sección 7 y de la spec visual relacionada. |
 | Transporte | Fixture de éxito, vacío/no aplicable, validación, autorización, conflicto, timeout y fallo externo que realmente correspondan al contrato. |
 | Accesibilidad | Teclado/foco, nombre de controles, anuncios y contraste; pruebas automáticas más revisión manual. |

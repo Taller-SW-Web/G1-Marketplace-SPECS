@@ -186,6 +186,6 @@ Los resultados de reordenado se diseñan en `O-008`.
 |---|---|---|---|---|
 | `V-016-OPEN-01` | Ventas documentó `403` para pedido ajeno en `GET /api/v1/pedidos/{pedidoId}`; probar autorización y proyección segura del detalle. | Ventas + Arquitectura | Antes de implementación | Contrato resuelto; prueba pendiente |
 | `V-016-OPEN-02` | Publicar estados/hitos y datos mínimos de entrega devueltos por Ventas. | Ventas + Producto | Antes del diseño final | Abierta |
-| `V-016-OPEN-03` | Definir garantía técnica de reintento de reordenado sin duplicar cantidades por SKU. | Backend | Antes del diseño final | Abierta |
+| `V-016-OPEN-03` | Definir y verificar la garantía técnica de reintento de reordenado sin duplicar cantidades por SKU. | Backend + Frontend + SPECS | Antes del diseño final | Propuesta `Idempotency-Key` en PR SPECS; pendiente aprobación y prueba conjunta |
 | `V-016-OPEN-04` | Confirmar elegibilidad y punto de activación de `O-009` para pedidos entregados. | Producto + UX | Antes del diseño final | Abierta |
 | `V-016-OPEN-05` | G5 publica total y snapshots por línea, pero no subtotal/descuentos/envío por separado; confirmar campos autoritativos o aprobar regla de cálculo/moneda/redondeo antes de implementar el desglose visual completo. | G5 + Producto | Antes de homologar F-030 | Abierta |
