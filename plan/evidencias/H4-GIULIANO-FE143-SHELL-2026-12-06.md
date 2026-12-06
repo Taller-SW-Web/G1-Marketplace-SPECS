@@ -15,10 +15,13 @@ Adenda de evidencia local para [Frontend #143](https://github.com/Taller-SW-Web/
 
 Commit Frontend `f69c54556569af722d501d22dac1886522403c10` en la rama `feat/giuliano-hito4`:
 
+La aserción específica de cancelación se reforzó en Frontend, commit 1bd406d6e25cebd3418303eb15ccd4613aca94c1: el test comprueba directamente el AbortSignal de la primera llamada antes y después del cambio de query, además de la segunda llamada. El test sigue sin ejecutarse porque Vitest no pudo cargar su binding nativo.
+
 - `src/shared/ui/CategoryMenu.tsx`: menú desktop, drawer mobile, categorías activas y estados de carga/error/vacío.
 - `src/features/catalog/SearchBox.tsx`: sugerencias de F-007, selección por teclado/clic, envío visible y degradación neutral.
 - `src/shared/ui/Header.tsx`, `src/shared/ui/Footer.tsx`, `src/shared/ui/shell.css`, `src/app/layout.tsx`: composición desktop/mobile y estilos compartidos.
 - `tests/components/category-menu-h5.test.tsx`, `tests/components/search-box-h5.test.tsx`: cobertura focal escrita para navegación/foco, query `pageSize=6`, seis resultados, cancelación, selección, Escape y error-neutral.
+  - Para cancelar una petición ya iniciada, `aborts the started request when the query changes` espera los 250 ms con `ni`, comprueba que `readCatalog` inició una llamada y que su `AbortSignal` sigue activo, cambia a `nike` y comprueba que se abortó la primera señal; después espera el segundo debounce y contrasta la URL y la señal de la segunda llamada. Es una aserción escrita; Vitest no cargó la suite en este entorno.
 - `tests/shell/global-shell.spec.ts` y `playwright.h5-shell.config.ts`: spec focal desktop 1366 px y mobile 390 px; define capturas `shell-desktop-after.png`, `shell-mobile-menu-after.png` y `shell-mobile-search-footer-after.png` bajo el directorio del runner.
 
 `git show --check` del commit no reportó errores. Los cambios locales CRLF/LF preexistentes en el checkout se conservaron fuera del commit.
