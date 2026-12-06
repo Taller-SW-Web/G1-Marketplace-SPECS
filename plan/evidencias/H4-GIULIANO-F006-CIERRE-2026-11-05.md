@@ -12,6 +12,17 @@ Esta adenda actualiza la lectura de #45 para H5; no cambia el issue remoto ni su
 #45 sigue abierta y no se afirma cierre completo de la integración por esta adenda. Queda documentada la conformidad independiente del criterio observado; no se repitieron requests ni se infieren resultados negativos/timeout o traza upstream que no estén en las fuentes enlazadas. La sección histórica del 05/11 que aún pide conectar ranking está superada para el alcance H5 por la decisión del PO citada arriba.
 
 
+## Auditoría del DoD completo de BE #45 — 06/12/2026
+
+El criterio exige contrato/configuración y gates enlazados, además de pruebas positivas/negativas y timeout autorizadas que pasen, separando REAL, sandbox y MOCK.
+
+- Positivo live, conformado: retest del 27/11 (#7227214020), 200/REAL, no-store, diez categorías y candidato QA una vez; BFF comunicado bcac2f6, deploy dep-dc4t1jh5efls73akful0. Sebastián conformó ese resultado funcional positivo (#7229188487).
+- Negativos locales/sintéticos: test/catalog-home-policy.e2e-spec.ts y test/catalog-featured.e2e-spec.ts usan un servidor HTTP local como doble de G6, ranking sintético y errores 404/503. test/catalog-g6-contract.e2e-spec.ts usa servidor y token sintéticos para 401/403/429/503. src/catalog/catalog.spec.ts usa fetchers de prueba y servidor local lento para errores/timeout. Estos no son resultados de G6 live ni pruebas autorizadas en sandbox.
+- Timeout live: el primer GET real del 27/11 (#7226964373) agotó 20.013 s sin respuesta HTTP y quedó BLOCKED / NETWORK_OR_TIMEOUT; no es un timeout esperado aprobado que haya pasado. No hay evidencia de un negativo/timeout autorizado que pase en G6 o sandbox integrado para el corte actual.
+- Configuración/traza: Jim aprobó el candidato QA y activación condicionada a APIM (#7225274490). El retest identifica BFF SHA/deploy; Sebastián señala que falta correlationId/registro APIM de G6 y metadata directa que vincule SHA comunicado al runtime (#7229188487).
+
+**Clasificación completa:** #45 sigue incompleta aunque el positivo funcional esté conformado. Faltan gates negativos y de timeout autorizados que pasen y la evidencia de contrato/configuración upstream correspondiente. El timeout bloqueado y las pruebas con dobles/stubs no satisfacen el DoD. El ranking Más vendidos queda fuera de H5 por decisión del PO.
+
 **Seguimiento del 26/11:** [Evidencia vigente para revisión de catálogo](H4-GIULIANO-CATALOGO-REVISION-2026-11-26.md). Este informe conserva el corte histórico del 05/11.
 
 Responsable: Giuliano. Revisor principal asignado: Sebastián. Esta actualización documenta trabajo entregado y requisitos de cierre; no cambia el DoD, los responsables ni las dependencias. Son seis tareas trabajadas, no seis implementaciones ausentes.
