@@ -10,6 +10,18 @@ Esta adenda reconcilia la evidencia más reciente de #57. No modifica el issue r
 - La revisión independiente ya está registrada; no se atribuye garantía global ni de disponibilidad continua. El issue remoto sigue abierto y esta nota no cambia su estado.
 
 
+## Auditoría del DoD completo de BE #57 — 06/12/2026
+
+El criterio exige contrato/configuración y gates enlazados, además de pruebas positivas/negativas y timeout autorizadas que pasen, separando REAL, sandbox y MOCK.
+
+- Positivo live y conformado: retest APIM del 27/11 (#7226499356), cuatro lecturas 200/REAL para NAME_ASC/NAME_DESC × páginas 0/1, ord-002 → ord-001, size 1, totalElements 2 y totalPages 2. El BFF comunicado fue bcac2f6; Sebastián conformó el orden/continuidad sólo para esos dos homónimos y ese corte (#7229190208).
+- Negativos locales/sintéticos: el artefacto TASK-F009-INT-001.md (#7222046105) reporta 5 suites / 50 PASS con fixtures y stubs; los mocks cubren desempate y errores/timeout del adaptador, no a G6. test/catalog-g6-contract.e2e-spec.ts usa un servidor HTTP local y credencial sintética para simular 401/403/429/503; catalog-security-h4.spec.ts valida sort inválido/duplicado con fuente MOCK. No son pruebas autorizadas de negativo en el despliegue G6.
+- Observaciones negativas live no equivalentes a un caso aprobado: el 503 de Vercel/Render del 27/11 se asoció en logs con PROVIDER_HTTP_403, sin causa ni fallo inducido (#7222046105). El 401 anónimo directo a G6 se menciona sin respuesta upstream adjunta en TASK-F009-INT-001.md. Ninguno prueba el tratamiento de un negativo autorizado en el recorrido aprobado.
+- Timeout live: el sondeo del 27/11 falló por EAI_AGAIN a los 71 ms antes de HTTP (#7213592327); no llegó al BFF/G6 y no es timeout del servicio. No hay evidencia de un timeout autorizado integrado que pase.
+- Configuración/traza: el código local referencia contrato 0.6.0-rc.1 / SHA f64bfe9, pero el retest no incluye versión/correlationId upstream de G6. Los request IDs de las cuatro respuestas son del BFF.
+
+**Clasificación completa:** #57 sigue incompleta aunque el positivo REAL esté revisado. Faltan pruebas negativas y timeout autorizadas que pasen en el gate integrado, y evidencia upstream de contrato/configuración. El PO permite evaluar #57 separada de #45 (#7225273408), pero eso no elimina los criterios de su DoD. No se repitieron llamadas.
+
 **Seguimiento del 26/11:** [Evidencia vigente para revisión de catálogo](H4-GIULIANO-CATALOGO-REVISION-2026-11-26.md). Este informe conserva el corte histórico del 05/11.
 
 Responsable: Giuliano. Revisor principal asignado: Sebastián. Esta actualización documenta trabajo entregado y requisitos de cierre; no cambia el DoD, los responsables ni las dependencias. Son seis tareas trabajadas, no seis implementaciones ausentes.
