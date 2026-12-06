@@ -1,5 +1,15 @@
 # F009 — cierre por tarea al 05/11/2026
 
+## Adenda de revisión de INT #57 — 06/12/2026
+
+Esta adenda reconcilia la evidencia más reciente de #57. No modifica el issue remoto ni vuelve a ejecutar llamadas.
+
+- La decisión del PO [#7225273408](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/57#issuecomment-7225273408) permite tratar #57 por separado de #45 después de revisar su evidencia; no declara aceptación por sí sola.
+- El retest posterior al cambio de BFF a APIM de G6, documentado en [#7226499356](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/57#issuecomment-7226499356) y el artefacto [TASK-F009-INT-001-apim-retest.md](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/blob/e386f35ff7b4479fde303b57139463a50ea1f69b/docs/evidencias/H4/giuliano/2026-11-27/TASK-F009-INT-001-apim-retest.md), usó BFF SHA comunicado bcac2f6b279954c43bfa067a773c6629c6bbc502. Las cuatro lecturas HTTP 200 / REAL fueron: NAME_ASC página 0, ord-002, 18:42:15 UTC, request ID BFF 0088eb53-710c-4d7e-93ec-36a11101a83f; NAME_ASC página 1, ord-001, 18:42:34 UTC, 4afd4a2d-c2e3-4656-b00f-49ff04213103; NAME_DESC página 0, ord-002, 18:42:52 UTC, 5f0d10a8-c26e-4222-a1df-317bd7fb0f82; NAME_DESC página 1, ord-001, 18:43:10 UTC, be02fbca-29d3-4e5b-b2d6-f774755f6bfa. Cada respuesta indicó size 1, totalElements 2 y totalPages 2.
+- En [#7229190208](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/57#issuecomment-7229190208), Sebastián dio conformidad independiente al orden y continuidad entre páginas para ese par de productos homónimos y ese corte. La observación limita el alcance a los dos productos y señala que no hay versión ni correlation ID upstream de G6. Es una limitación de alcance/traza, no una falla funcional observada.
+- La revisión independiente ya está registrada; no se atribuye garantía global ni de disponibilidad continua. El issue remoto sigue abierto y esta nota no cambia su estado.
+
+
 **Seguimiento del 26/11:** [Evidencia vigente para revisión de catálogo](H4-GIULIANO-CATALOGO-REVISION-2026-11-26.md). Este informe conserva el corte histórico del 05/11.
 
 Responsable: Giuliano. Revisor principal asignado: Sebastián. Esta actualización documenta trabajo entregado y requisitos de cierre; no cambia el DoD, los responsables ni las dependencias. Son seis tareas trabajadas, no seis implementaciones ausentes.
