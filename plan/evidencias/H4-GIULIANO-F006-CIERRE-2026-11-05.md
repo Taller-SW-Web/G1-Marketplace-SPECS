@@ -1,5 +1,17 @@
 # F006 — cierre por tarea al 05/11/2026
 
+## Adenda de revisión de INT #45 — 06/12/2026
+
+Esta adenda actualiza la lectura de #45 para H5; no cambia el issue remoto ni sus dependencias.
+
+- La decisión del PO en los comentarios [#7197679085](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/45#issuecomment-7197679085) y [#7225274490](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/45#issuecomment-7225274490) deja el ranking «Más vendidos» fuera de H5. No debe figurar como trabajo pendiente de este corte. Para QA se aprobó únicamente el candidato sintético de G6 g6-qa-marketplace-ord-001.
+- El retest exitoso de [#7227214020](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/45#issuecomment-7227214020) observó GET /api/v1/catalog/home con HTTP 200, X-Catalog-Source: REAL, Cache-Control: no-store, diez categorías y el candidato una vez. Request ID del BFF 97fe5ce7-b37c-4e72-8718-7e41e8a33740; BFF SHA comunicado bcac2f6b279954c43bfa067a773c6629c6bbc502; deploy dep-dc4t1jh5efls73akful0. La presencia visual queda enlazada a la observación de Frontend #28, comentario [#7227385890](https://github.com/Taller-SW-Web/G1-Marketplace-Frontend/issues/28#issuecomment-7227385890).
+- La revisión independiente de Sebastián en [#7229188487](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/45#issuecomment-7229188487) da conformidad al resultado funcional del destacado. Limita la trazabilidad: el artefacto incluye ID del BFF, pero no correlationId/registro APIM de G6 ni metadata directa que vincule el SHA comunicado al runtime. Esto no revoca el resultado funcional observado ni se presenta como una falla de funcionalidad.
+- El primer intento sin respuesta HTTP, 20 s y request ID generado ea051298-488c-476d-85e8-2dcb912fe67c, permanece como antecedente del arranque en frío en [#7226964373](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/issues/45#issuecomment-7226964373); el retest 200 posterior lo reemplaza como evidencia del resultado funcional actual.
+
+#45 sigue abierta y no se afirma cierre completo de la integración por esta adenda. Queda documentada la conformidad independiente del criterio observado; no se repitieron requests ni se infieren resultados negativos/timeout o traza upstream que no estén en las fuentes enlazadas. La sección histórica del 05/11 que aún pide conectar ranking está superada para el alcance H5 por la decisión del PO citada arriba.
+
+
 **Seguimiento del 26/11:** [Evidencia vigente para revisión de catálogo](H4-GIULIANO-CATALOGO-REVISION-2026-11-26.md). Este informe conserva el corte histórico del 05/11.
 
 Responsable: Giuliano. Revisor principal asignado: Sebastián. Esta actualización documenta trabajo entregado y requisitos de cierre; no cambia el DoD, los responsables ni las dependencias. Son seis tareas trabajadas, no seis implementaciones ausentes.
