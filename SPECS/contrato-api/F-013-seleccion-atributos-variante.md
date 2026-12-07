@@ -18,6 +18,8 @@ Respuesta `200`:
 
 El BFF filtra padre/variante no activos y nunca expone stock ni precio. Errores: `400 INVALID_PRODUCT_SLUG`, `404 PRODUCT_NOT_AVAILABLE`, `502 CATALOG_INVALID_RESPONSE`, `503 CATALOG_UNAVAILABLE`, `504 CATALOG_TIMEOUT`.
 
+Para un producto simple, `hasVariants=false`, `attributes=[]` y `variants=[]`. Cuando G6 entrega un `sku_base` válido, el BFF expone `baseSku` con ese valor; permite comprobar que un SKU histórico corresponde a ese producto antes de mostrar nombre, imagen y precio actual. Si G6 no entrega un SKU base válido, no se inventa ni se asocia el producto por nombre.
+
 Reglas: `sku` es obligatorio y único por variante; atributos identificadores son completos; una combinación es única. Agregar atributos opcionales es compatible; cambios incompatibles requieren `v2`. Se propaga `X-Request-Id`.
 
 Integración: BFF → `EXT-OUT-CAT-02`, ruta/auth/payload final pendientes (`I-01` / `OPEN-03`).
