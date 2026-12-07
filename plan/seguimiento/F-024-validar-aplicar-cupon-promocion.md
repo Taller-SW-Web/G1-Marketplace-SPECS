@@ -37,7 +37,7 @@ Frontend en Vercel → BFF Marketplace en Render → promociones G6. Solicitud `
 - [ ] **Negativos:** rechazo por monto mínimo (`EQUIPATE5` con cesta de S/ 59,00), cupón vencido, quote ajena/vencida y timeout no se probaron en esta corrida.
 - [ ] **Revisión independiente:** pendiente de la revisión asignada en la matriz.
 
-La evaluación inicial del 02/12 había devuelto HTTP 503 (`ad9e56ca-3d96-409d-a929-c3ea3d2a0704`); esta corrida se hizo tras la corrección desplegada por G6. No se compartieron credenciales ni tokens. El registro completo está en el Backend, en `docs/evidencias/H5/sebastian-malca/F024-promociones-real-2026-12-06.md`, pendiente de publicarse en una rama de ese repositorio.
+La evaluación inicial del 02/12 había devuelto HTTP 503 (`ad9e56ca-3d96-409d-a929-c3ea3d2a0704`); esta corrida se hizo tras la corrección desplegada por G6. No se compartieron credenciales ni tokens. El registro completo está en el Backend, en `docs/evidencias/H5/sebastian-malca/F024-promociones-real-2026-12-06.md`, publicado en la [PR #545](https://github.com/Taller-SW-Web/G1-Marketplace-Backend/pull/545).
 
 ## Tablero
 
