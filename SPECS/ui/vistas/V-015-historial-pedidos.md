@@ -14,7 +14,7 @@
 | Responsable | Diego Espinoza |
 | Revisor | Sebastián Malca |
 | Sistema de diseño | [`DS-001`](../DS-001-sistema-diseno-marketplace.md) |
-| Enlace de Figma | Pendiente |
+| Enlace de Figma | [F-028 rediseño aprobado](https://www.figma.com/design/k6JZRdgbO7YtZXeFqygE8p/Mockups?node-id=550-794) |
 
 ## 2. Propósito, actor y acceso
 
@@ -59,8 +59,9 @@ V-015 Historial de pedidos
 │   └── Limpiar
 ├── Chips/resumen de filtros activos
 ├── Lista o tabla responsive de pedidos
-│   └── Código, fecha, total, estado y acciones
+│   └── Código, fecha, estado, productos (foto, nombre, cantidad y precio actual), total pagado y acciones
 ├── Paginación
+├── Más para comprar (productos del catálogo, sin personalización)
 └── Estado vacío/error
 ```
 
@@ -68,7 +69,7 @@ V-015 Historial de pedidos
 |---|---|---|---|
 | Filtros desktop | Estado; rango diseñado pero inactivo | Primaria | En línea o panel superior; aplicar sólo controles con contrato vigente. |
 | Filtros mobile | Botón/resumen | Primaria | Abre variante de `O-001`; cancelar no cambia resultados. |
-| Lista | Resumen mínimo de pedido | Primaria | Desktop puede usar tabla; mobile siempre tarjetas legibles. |
+| Lista | Tarjetas de pedido con líneas de producto | Primaria | Diez pedidos por página; si falla la lectura de líneas, se conserva el resumen del pedido. |
 | Estado | Badge con texto, icono y color | Primaria | Valores publicados por Ventas, no inventados localmente. |
 | Paginación | 10 por página inicial | Primaria | Conserva filtros; páginas inexistentes no operables. |
 
