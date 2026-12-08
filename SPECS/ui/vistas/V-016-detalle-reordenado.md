@@ -69,7 +69,7 @@ V-016 Detalle del pedido
 | Encabezado | Código, fecha y estado | Primaria | Snapshot de Ventas; estado con texto/icono/color. |
 | Líneas | Datos históricos | Primaria | No reemplazar nombre/precio por catálogo vigente. |
 | Desglose | Importes históricos | Primaria | Etiquetas y moneda; no se presenta como precio actual. |
-| Entrega | Dirección/contacto minimizados | Secundaria | Sin documento, tarjeta ni datos completos innecesarios. |
+| Entrega | Dirección de envío | Secundaria | Corresponde al destino seleccionado en el checkout y registrado para ese pedido. |
 | Timeline | Hitos y fechas | Primaria | Lista textual accesible además de representación visual. |
 | Reordenado | Agregar productos al carrito | Secundaria | Revalida productos actuales y abre `O-008`; no crea orden. |
 
@@ -81,7 +81,7 @@ V-016 Detalle del pedido
 | Estado | Estado publicado por Ventas | — | Siempre. |
 | Línea | Descripción/SKU histórico, cantidad y unitario | — | Por línea. |
 | Desglose | Subtotal, descuento, envío, total | — | Según snapshot. |
-| Entrega | Dirección resumida | — | Si está autorizada. |
+| Entrega | Calle y número, distrito, provincia y departamento de la dirección de envío | — | Mostrar los campos registrados que estén disponibles para el titular del pedido. |
 | Hito | Estado + fecha/hora | — | Historial no vacío. |
 | Tracking | “Seguir envío” | Abrir `V-017` | Existe seguimiento consultable. |
 | Reordenar | “Agregar productos al carrito” | Ejecutar F-031 una vez | Pedido elegible. |
@@ -173,7 +173,7 @@ Los resultados de reordenado se diseñan en `O-008`.
 
 - [ ] `UI-V016-001`: El detalle sólo se muestra al propietario; ajeno/inexistente usa un estado neutral común.
 - [ ] `UI-V016-002`: Líneas e importes son snapshots históricos y no se sustituyen silenciosamente por catálogo/precio actual.
-- [ ] `UI-V016-003`: Documento, tarjeta y dirección/contacto completos no aparecen.
+- [ ] `UI-V016-003`: La vista muestra al titular la dirección de envío registrada para el pedido, con calle y número, distrito, provincia y departamento cuando estén disponibles. Omite el documento, la tarjeta, la dirección de facturación y los datos de contacto completos.
 - [ ] `UI-V016-004`: Timeline comunica estado y fecha en texto, no sólo mediante una línea gráfica.
 - [ ] `UI-V016-005`: “Seguir envío” sólo aparece cuando existe tracking.
 - [ ] `UI-V016-006`: La acción se denomina “Agregar productos al carrito” y explica que usa disponibilidad/precios actuales.
@@ -185,6 +185,6 @@ Los resultados de reordenado se diseñan en `O-008`.
 | ID | Pregunta o decisión | Responsable | Fecha límite | Estado |
 |---|---|---|---|---|
 | `V-016-OPEN-01` | Ventas documentó `403` para pedido ajeno en `GET /api/v1/pedidos/{pedidoId}`; probar autorización y proyección segura del detalle. | Ventas + Arquitectura | Antes de implementación | Contrato resuelto; prueba pendiente |
-| `V-016-OPEN-02` | Publicar estados/hitos y datos mínimos de entrega devueltos por Ventas. | Ventas + Producto | Antes del diseño final | Abierta |
+| `V-016-OPEN-02` | Confirmar en QA la disponibilidad de la dirección de envío registrada y los hitos de Ventas. El alcance de la dirección de envío visible al titular quedó acordado con los líderes el 8 de diciembre de 2026. | Ventas + Producto | Validación en QA | Alcance acordado; validación pendiente | |
 | `V-016-OPEN-03` | Definir garantía técnica de reintento de reordenado sin duplicar cantidades por SKU. | Backend | Antes del diseño final | Abierta |
 | `V-016-OPEN-04` | Confirmar elegibilidad y punto de activación de `O-009` para pedidos entregados. | Producto + UX | Antes del diseño final | Abierta |
