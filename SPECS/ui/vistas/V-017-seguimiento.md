@@ -52,8 +52,10 @@ V-017 Seguimiento
 ├── Encabezado
 │   ├── “Seguimiento del pedido {orderId}”
 │   ├── Estado actual
-│   └── Última actualización, si está disponible
-├── Fecha estimada o reprogramada
+│   └── Última consulta exitosa, separada de la fecha de cada hito
+├── Fecha estimada o día y hora reales de entrega
+├── Datos de entrega y contacto enmascarado del comprador
+├── Productos del pedido
 ├── Incidencia publicable, condicional
 ├── Línea de tiempo de hitos
 │   └── Estado + fecha/hora × N
@@ -64,7 +66,9 @@ V-017 Seguimiento
 | Región | Componente o contenido | Prioridad | Comportamiento |
 |---|---|---|---|
 | Estado actual | Etiqueta pública de Despacho | Primaria | Texto, icono y color; no inferido por Marketplace. |
-| Fecha estimada | Día/ventana vigente | Primaria | Se identifica como estimada y cambia si Despacho reprograma. |
+| Fecha estimada | Fecha publicada y horario de referencia de 9 a. m. a 6 p. m. | Primaria | Para un envío entregado, mostrar la fecha real del hito cuando exista. |
+| Datos de entrega | Dirección de envío y contacto enmascarado del comprador | Secundaria | Solo el titular puede consultarlos. G1 envía al navegador el correo y el teléfono enmascarados cuando están disponibles. |
+| Productos del pedido | Miniatura, nombre y cantidad | Secundaria | En móvil aparecen debajo del historial y los datos de entrega. |
 | Incidencia | Mensaje genérico publicable | Primaria | No incluye datos operativos, repartidor ni coordenadas. |
 | Timeline | Hitos fechados | Primaria | Lista textual accesible; orden cronológico definido por contrato. |
 | Actualizar | Reconsultar | Secundaria | Evita solicitudes repetidas y no promete “tiempo real”. |
