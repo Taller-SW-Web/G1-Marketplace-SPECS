@@ -84,7 +84,7 @@ V-007 Ficha del producto
 | Identidad | Marca y nombre | Primaria | Nombre como único `h1`; contenido sanitizado. |
 | Precio | Actual, referencia, descuento y vigencia | Primaria | Se actualiza por SKU sin recargar descripción. |
 | Variantes | Grupos de atributos | Primaria | Combinaciones existentes; cambiar invalida SKU/precio/stock previos. |
-| Disponibilidad | Disponible/stock bajo/agotado/error | Primaria | Nunca muestra cantidad, ubicación o reserva. |
+| Disponibilidad | Disponible/stock bajo/agotado/por confirmar/error | Primaria | Nunca muestra cantidad, ubicación o reserva. |
 | Compra | “Agregar al carrito” | Primaria | Sólo se habilita con **SKU vendible resuelto, precio confirmado y disponibilidad apta** (disponible o stock bajo). Precio o stock por confirmar mantienen el CTA deshabilitado y ofrecen reintento de la región. En desktop el panel de compra permanece fijo dentro de su columna en los anchos aprobados (no es opcional). En mobile el CTA puede ser persistente sólo si refleja la selección/stock actual y no oculta controles, avisos ni áreas seguras; el CTA puede estar deshabilitado aunque el panel siga visible. |
 | Favorito | Control por producto | Secundaria | Independiente de talla/color; requiere sesión. |
 | Descripción/especificaciones | Texto y pares técnicos | Secundaria | Sección ausente se omite; no se muestra vacía. |
@@ -101,7 +101,7 @@ V-007 Ficha del producto
 | Oferta | Precio actual, referencia, descuento y fecha | — | Oferta válida. |
 | Selección requerida | “Selecciona una opción para ver precio y disponibilidad” | Orientar a atributos | Producto variable incompleto. |
 | Atributos | Valores con etiqueta textual | Elegir combinación | Producto con variantes. |
-| Disponibilidad | “Disponible”, “Quedan pocas unidades” o “Agotado” | Reintentar sólo ante error | SKU resuelto. |
+| Disponibilidad | “Disponible”, “Quedan pocas unidades”, “Agotado” o “Disponibilidad por confirmar” | Reintentar ante error o disponibilidad por confirmar | SKU resuelto. |
 | CTA carrito | “Agregar al carrito” | Agregar/incrementar SKU | SKU vendible resuelto, precio confirmado y disponibilidad apta. |
 | Favorito | “Guardar/Quitar de favoritos” | Cambiar estado o autenticar | Producto válido. |
 | Descripción | Texto sanitizado | Expandir si se justifica | Contenido válido. |
@@ -123,7 +123,8 @@ Las regiones de precio, variantes, stock y relacionados cargan de forma independ
 | Precio por confirmar | Error o ausencia de Pricing | Región de precio neutral con “Precio por confirmar”; ficha visible; CTA deshabilitado y sin afirmar importe | Reintentar precio | Sí |
 | Disponible/stock bajo | Inventario responde | Texto + icono; CTA habilitable sólo con precio confirmado | Agregar | Anotado en principal |
 | Agotado | `OUT_OF_STOCK` | Estado explícito y CTA deshabilitado | Cambiar variante/explorar | Sí |
-| Disponibilidad por confirmar | Error de Inventario | “No pudimos confirmar disponibilidad”; no se muestra “Agotado”; CTA deshabilitado | Reintentar stock | Sí |
+| Disponibilidad por confirmar | `UNDETERMINED` | “Disponibilidad por confirmar”; no se muestra “Agotado” ni se prometen unidades | Volver a consultar | Sí |
+| Error de inventario | Error técnico de Inventario | “No pudimos confirmar disponibilidad”; no se muestra “Agotado”; CTA deshabilitado | Reintentar stock | Sí |
 | Agregando | Pulsación válida | CTA ocupado y no repetible | Esperar | Sí, variante |
 | Agregado/ajustado | `200/201` o límite | `O-005`; cantidad/ajuste comprensible | Ver carrito/seguir | Se diseña en `O-005` |
 | Error de adición | No mutación o conflicto | Mensaje junto al CTA y acción segura | Reintentar/actualizar | Sí |
@@ -149,7 +150,7 @@ Las regiones de precio, variantes, stock y relacionados cargan de forma independ
 | Grupo de atributo | Botones de opción | Para producto variable | Un valor activo por atributo; combinación existente | “Selecciona {atributo}” | Default/seleccionado/no disponible/error |
 | Cantidad de adición | Fija en 1 en este alcance | Sí | F-016 envía `quantity=1`; posteriores adiciones incrementan la línea | No se presenta selector si no está especificado | No aplica |
 
-Los colores se acompañan de nombre textual; agotado no convierte una variante existente en inexistente. El CTA permanece deshabilitado mientras falte SKU vendible, el precio no esté confirmado o el stock sea agotado/desconocido.
+Los colores se acompañan de nombre textual; agotado no convierte una variante existente en inexistente. El CTA permanece deshabilitado mientras falte SKU vendible, el precio no esté confirmado o la disponibilidad esté agotada, por confirmar o sin verificar por un error de consulta.
 
 ## 10. Responsive
 
@@ -180,7 +181,7 @@ Los colores se acompañan de nombre textual; agotado no convierte una variante e
 - Precio actual se anuncia antes de referencia/descuento; oferta no depende de tachado o color.
 - Variantes usan `fieldset`/`legend`, nombre textual, estado seleccionado/no disponible y objetivos de al menos 44 px.
 - Cambiar SKU anuncia selección y actualiza precio/stock con `aria-live="polite"` sin mover foco.
-- Agotado, error de stock y carga son semántica y visualmente diferentes.
+- Agotado, disponibilidad por confirmar, error de stock y carga son semántica y visualmente diferentes.
 - Favorito es control separado del contenido; doble pulsación no duplica estado.
 - CTA ocupado evita repetición y conserva un nombre accesible.
 - Imágenes usan alternativa útil; contenido decorativo se omite del árbol accesible.
@@ -195,6 +196,7 @@ Los colores se acompañan de nombre textual; agotado no convierte una variante e
 | `V-007 / Mobile / Variante seleccionada` | Mobile | Lista | Imagen/precio/stock actualizados. |
 | `V-007 / Desktop / Oferta vigente` | Desktop | Comercial | Precio actual, referencia, descuento y vigencia. |
 | `V-007 / Mobile / Agotado` | Mobile | No disponible | CTA explicado y alternativa. |
+| `V-007 / Desktop / Disponibilidad por confirmar` | Desktop | Resultado comercial | Texto, icono y reintento; CTA no habilitado por defecto. Frame pendiente de Figma. |
 | `V-007 / Desktop / Precio o stock error` | Desktop | Error regional | Reintentos independientes. |
 | `V-007 / Mobile / Agregando` | Mobile | Progreso | CTA ocupado/persistente si aplica. |
 | `V-007 / Desktop / Error de adición` | Desktop | Error transaccional | Mensaje junto al CTA. |
@@ -212,7 +214,7 @@ Los enlaces directos por frame de esta vista quedan en seguimiento en [Taller-SW
 
 - [ ] `UI-V007-001`: La ficha integra F-011–F-016 y F-036 sin mostrar precio, SKU, stock o promociones ficticios.
 - [ ] `UI-V007-002`: Cambiar una variante descarta el SKU, precio y stock anteriores hasta obtener respuestas de la nueva selección.
-- [ ] `UI-V007-003`: Agotado, stock desconocido y combinación inexistente son estados diferentes y comprensibles.
+- [ ] `UI-V007-003`: Agotado, disponibilidad por confirmar, error de inventario y combinación inexistente son estados diferentes y comprensibles por texto e icono, no sólo por color.
 - [ ] `UI-V007-004`: Precio/oferta se comunica con texto y orden semántico, no sólo color o tachado.
 - [ ] `UI-V007-005`: Agregar al carrito funciona para visitantes y clientes, evita doble envío y no implica reserva.
 - [ ] `UI-V007-006`: Guardar favorito sin sesión usa `O-003` y conserva la ficha/acción de origen.
